@@ -80,8 +80,9 @@ def _real_url(url: str) -> str:
         url = "https:" + url
     parsed = urllib.parse.urlparse(url)
     query = urllib.parse.parse_qs(parsed.query)
-    if "uddg" in query:
-        return urllib.parse.unquote(query["uddg"][0])
+    # parse_qs already decodes the wrapper. Decoding again corrupts encoded target paths.
+    if parsed.hostname in {"duckduckgo.com", "www.duckduckgo.com", "html.duckduckgo.com"} and "uddg" in query:
+        return query["uddg"][0]
     return url
 
 
