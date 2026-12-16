@@ -1,4 +1,6 @@
+import io
 import unittest
+from unittest.mock import patch
 
 from searchpars.websearch import DuckDuckGoParser, WebSearchProvider, _real_url
 
@@ -32,6 +34,18 @@ class FakeCurrencyProvider(WebSearchProvider):
 
 
 class WebSearchTests(unittest.TestCase):
+    def test_web_response_size_is_bounded(self):
+        provider = WebSearchProvider()
+        url = "https://example.com/"
+        maximum = 5 * 1024 * 1024
+        for size in (0, maximum):
+            with self.subTest(size=size):
+                with patch("urllib.request.urlopen", return_value=io.BytesIO(b"x" * size)):
+                    self.assertEqual(len(provider._get(url)), size)
+        with patch("urllib.request.urlopen", return_value=io.BytesIO(b"x" * (maximum + 1))):
+            with self.assertRaises(ValueError):
+                provider._get(url)
+
     def test_duckduckgo_html_results_are_parsed(self):
         parser = DuckDuckGoParser()
         parser.feed(
