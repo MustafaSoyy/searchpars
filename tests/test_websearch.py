@@ -1,5 +1,6 @@
 import io
 import unittest
+from urllib.parse import urlencode
 from unittest.mock import patch
 
 from searchpars.websearch import DuckDuckGoParser, WebSearchProvider, _real_url
@@ -61,6 +62,15 @@ class WebSearchTests(unittest.TestCase):
         self.assertEqual(parser.links[0][0], "Steve Jobs")
         self.assertEqual(parser.snippets[0], "Apple kurucularından biri.")
         self.assertEqual(_real_url(parser.links[0][1]), "https://example.com/jobs")
+
+    def test_redirect_preserves_encoded_target(self):
+        target = "https://example.com/a%2Fb?q=x%26y"
+        wrapper = "https://duckduckgo.com/l/?" + urlencode({"uddg": target})
+        self.assertEqual(_real_url(wrapper), target)
+
+    def test_ordinary_url_with_uddg_parameter_is_not_rewritten(self):
+        target = "https://example.com/?uddg=https%3A%2F%2Fother.example"
+        self.assertEqual(_real_url(target), target)
 
     def test_provider_returns_clickable_web_result(self):
         results = FakeWebProvider().search("Steve Jobs")
