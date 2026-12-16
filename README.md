@@ -23,9 +23,9 @@ zekâ destekli arama uygulamasıdır. Bu Uygulamadaki Amaç Popüler İşletim S
 
 ## Kurulum
 
-1. En son SearchPars sürümünü [Relases kısmından](https://github.com/techasl7585/searchpars/releases/latest)
+1. En son SearchPars sürümünü [Sürümler bölümünden](https://github.com/MustafaSoyy/searchpars/releases/latest)
    açın.
-2. En Son Sürüm `SearchPars_Pardus.zip` dosyasını indirin.
+2. En Son Sürüm `SearchPars_0.4.4_Pardus.zip` dosyasını indirin.
 3. ZIP dosyasına sağ tıklayıp **Buraya çıkart** seçeneğini kullanın.
 4. Çıkan klasörde terminal açın.
 5. Kurmak İçin Aşağıdaki Kodları Girin:
