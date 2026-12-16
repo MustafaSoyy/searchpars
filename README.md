@@ -1,11 +1,6 @@
 # SearchPars
 
-SearchPars, Pardus Gnome için  yapay
-zekâ destekli arama uygulamasıdır. Bu Uygulamadaki Amaç Popüler İşletim Sistemlerinde macOS Apple Spotlight, Windows spotlight recall projelerinde olduğu gibi  Pardus Bilgisayrındaki aramayı yapay zeka ile çok daha kolaylaştırmak ve yapay zeka sayesinde aramada ciddi seviyede daha çok bilgiye ulaşmaktır. 
-
-## Not
-
-- İlerleyen Sürümlerde Yapay Zeka desteğinin Geliştirilmesiyle Arama Üzerinde Ciddi Gelişmeler Kaydedilebilir Ve Arama Tutarlılığı Arttırılabilir.
+SearchPars, Pardus 25 GNOME üzerinde dosya içeriklerini aramayı, web sonuçlarını incelemeyi ve sistem komutlarına ulaşmayı sağlayan bir masaüstü uygulamasıdır. Yerel model Ollama üzerinden çalışır. Web aramaları internet bağlantısı gerektirir.
 
 ## Özellikler
 
@@ -25,10 +20,10 @@ zekâ destekli arama uygulamasıdır. Bu Uygulamadaki Amaç Popüler İşletim S
 
 1. En son SearchPars sürümünü [Sürümler bölümünden](https://github.com/MustafaSoyy/searchpars/releases/latest)
    açın.
-2. En Son Sürüm `SearchPars_0.4.4_Pardus.zip` dosyasını indirin.
+2. İlgili sürümün Pardus ZIP paketini indirin. Örneğin 0.4.4 için `SearchPars_0.4.4_Pardus.zip` dosyasını indirin.
 3. ZIP dosyasına sağ tıklayıp **Buraya çıkart** seçeneğini kullanın.
 4. Çıkan klasörde terminal açın.
-5. Kurmak İçin Aşağıdaki Kodları Girin:
+5. Kurucuyu çalıştırın.
 
 ```text
 chmod +x kur.sh
@@ -53,3 +48,9 @@ Bluetooth aç
 Bugünkü dolar kuru
 Ali Koç 
 ```
+
+## İlk çalıştırma kontrolü
+
+1. `ollama list` çıktısında `qwen3.5:4b` modelini arayın.
+2. Kişisel bilgi içermeyen bir TXT dosyasına benzersiz bir ifade yazın ve uygulamada bu ifadeyi arayın.
+3. Web aramasını ayrı deneyin. Sorun bildirirken yerel dosya araması, model yanıtı veya web sonuçlarından hangisinin çalışmadığını belirtin.
