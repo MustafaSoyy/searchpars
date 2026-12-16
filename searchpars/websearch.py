@@ -102,7 +102,11 @@ class WebSearchProvider:
             },
         )
         with urllib.request.urlopen(request, timeout=self.timeout) as response:
-            return response.read()
+            max_bytes = 5 * 1024 * 1024
+            data = response.read(max_bytes + 1)
+            if len(data) > max_bytes:
+                raise ValueError("Web yanıtı 5 MiB sınırını aşıyor")
+            return data
 
     def search(self, query: str, limit: int = 7) -> list[SearchResult]:
         results: list[SearchResult] = []
