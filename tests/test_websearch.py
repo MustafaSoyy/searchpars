@@ -78,6 +78,20 @@ class WebSearchTests(unittest.TestCase):
         self.assertEqual(results[0].result_type, "web")
         self.assertEqual(results[0].target, "https://example.com/steve-jobs")
 
+    def test_malformed_links_do_not_discard_valid_results(self):
+        class MixedProvider(FakeWebProvider):
+            def _get(self, url):
+                if "wikipedia.org" in url:
+                    return super()._get(url)
+                return b"""
+                <a class="result__a" href="https://[invalid">Bad</a>
+                <a class="result__a" href="https://name:secret@example.com/">Credentials</a>
+                <a class="result__a" href="https://example.com:bad/">Bad port</a>
+                <a class="result__a" href="https://example.com/good">Good</a>
+                """
+        self.assertEqual([result.target for result in MixedProvider().search("sample")],
+                         ["https://example.com/good"])
+
     def test_currency_query_returns_direct_tcmb_card(self):
         results = FakeCurrencyProvider().search("dolar kuru")
         self.assertGreaterEqual(len(results), 1)
