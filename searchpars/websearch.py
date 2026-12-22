@@ -128,8 +128,14 @@ class WebSearchProvider:
             parser = DuckDuckGoParser()
             parser.feed(self._get(url).decode("utf-8", errors="replace"))
             for index, (title, raw_url) in enumerate(parser.links):
-                target = _real_url(raw_url)
-                if not target.startswith(("http://", "https://")) or target in seen:
+                try:
+                    target = _real_url(raw_url)
+                    parsed = urllib.parse.urlsplit(target)
+                    if (parsed.scheme not in {"http", "https"} or not parsed.hostname or
+                            parsed.username is not None or parsed.password is not None or target in seen):
+                        continue
+                    _ = parsed.port  # Validate malformed ports without discarding later results.
+                except ValueError:
                     continue
                 snippet = parser.snippets[index] if index < len(parser.snippets) else ""
                 results.append(
