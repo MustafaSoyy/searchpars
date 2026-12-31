@@ -296,13 +296,15 @@ class SearchIndex:
         start, end = date_bounds(intent.date_filter, intent.date_from, intent.date_to)
         extensions = TYPE_EXTENSIONS.get(intent.file_type or "")
 
-        file_sql = """
-                SELECT f.path, f.name, f.extension, f.mime, f.size, f.mtime, f.ctime,
-                   snippet(files_fts, 2, '', '', ' … ', 18) AS snippet,
-                   bm25(files_fts, 1.2, 2.2) AS rank
-            FROM files_fts
-            JOIN files f ON f.path = files_fts.path
-        """
+        file_sql = "SELECT f.path, f.name, f.extension, f.mime, f.size, f.mtime, f.ctime,"
+        if expression:
+            file_sql += """
+                snippet(files_fts, 2, '', '', ' … ', 18) AS snippet,
+                bm25(files_fts, 1.2, 2.2) AS rank
+                FROM files_fts JOIN files f ON f.path = files_fts.path
+            """
+        else:
+            file_sql += " '' AS snippet, 0.0 AS rank FROM files f"
         conditions: list[str] = []
         parameters: list[object] = []
         if expression:
@@ -397,7 +399,8 @@ class SearchIndex:
         return f"{value:.1f} GB"
 
     @staticmethod
-    def _icon_for(extension: str, mime: str) -> str:
+    def _icon_for(extension: str, mime: str | None) -> str:
+        mime = mime or ""
         if extension == ".pdf":
             return "application-pdf-symbolic"
         if extension in TYPE_EXTENSIONS["package"]:
