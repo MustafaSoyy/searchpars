@@ -293,6 +293,8 @@ class SearchIndex:
         return " OR ".join(cleaned)
 
     def search(self, intent: SearchIntent, limit: int = 20) -> list[SearchResult]:
+        if limit <= 0:
+            return []
         results: list[SearchResult] = []
         expression = self._fts_expression(intent.keywords)
         start, end = date_bounds(intent.date_filter, intent.date_from, intent.date_to)
@@ -363,7 +365,7 @@ class SearchIndex:
         except sqlite3.OperationalError:
             pass
 
-        if not intent.file_type and not intent.date_filter and expression:
+        if not intent.file_type and not intent.date_filter and start is None and end is None and expression:
             app_sql = """
                 SELECT a.desktop_file, a.name, a.description, a.icon,
                        bm25(applications_fts) AS rank

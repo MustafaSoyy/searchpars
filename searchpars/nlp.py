@@ -131,9 +131,9 @@ def _exact_date(query: str) -> tuple[str | None, str | None, str]:
     year = int(match.group(3)) if match.group(3) else now.year
     try:
         start = datetime(year, month, day)
-    except ValueError:
+        end = start + timedelta(days=1)
+    except (ValueError, OverflowError):
         return None, None, query
-    end = start + timedelta(days=1)
     cleaned = query[: match.start()] + " " + query[match.end() :]
     return start.date().isoformat(), end.date().isoformat(), cleaned
 
@@ -197,7 +197,7 @@ def date_bounds(
                 else start + timedelta(days=1)
             )
             return start.timestamp(), end.timestamp()
-        except ValueError:
+        except (ValueError, OverflowError, OSError):
             pass
     if not date_filter:
         return None, None
