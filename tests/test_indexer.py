@@ -32,7 +32,7 @@ class IndexerTests(unittest.TestCase):
             os.utime(package, (timestamp, timestamp))
             index = SearchIndex(root / "test.db")
             index.rebuild([root])
-            intent = parse_local("27 temmuz indirdiğim deb kurulum paketini bul")
+            intent = parse_local("27 temmuz 2026 indirdiğim deb kurulum paketini bul")
             results = index.search(intent)
             self.assertEqual([result.title for result in results], [package.name])
             index.close()

@@ -1,3 +1,4 @@
+from datetime import datetime
 import unittest
 
 from searchpars.nlp import parse_local
@@ -22,11 +23,15 @@ class NLPTests(unittest.TestCase):
         self.assertTrue(intent.answer_needed)
         self.assertIn("communicatepars", intent.keywords)
 
+    def test_calendar_rollover(self):
+        intent = parse_local("31 aralık 2026 pdf")
+        self.assertEqual((intent.date_from, intent.date_to), ("2026-12-31", "2027-01-01"))
+
     def test_exact_date_deb_package(self):
         intent = parse_local("27 temmuz indirdiğim deb kurulum paketini bul")
         self.assertEqual(intent.file_type, "package")
-        self.assertEqual(intent.date_from, "2026-07-27")
-        self.assertEqual(intent.date_to, "2026-07-28")
+        self.assertEqual(intent.date_from, f"{datetime.now().year}-07-27")
+        self.assertEqual(intent.date_to, f"{datetime.now().year}-07-28")
         self.assertEqual(intent.keywords, [])
 
     def test_installation_file_means_real_package(self):
