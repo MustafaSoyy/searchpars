@@ -97,6 +97,8 @@ class SearchIndex:
                 ctime REAL NOT NULL DEFAULT 0,
                 content TEXT NOT NULL DEFAULT ''
             );
+            CREATE INDEX IF NOT EXISTS files_recent ON files(mtime DESC, path);
+            CREATE INDEX IF NOT EXISTS files_type_recent ON files(extension, mtime DESC, path);
             CREATE VIRTUAL TABLE IF NOT EXISTS files_fts USING fts5(
                 path UNINDEXED, name, content, tokenize='unicode61'
             );
@@ -338,7 +340,9 @@ class SearchIndex:
             parameters.extend((end, end))
         if conditions:
             file_sql += " WHERE " + " AND ".join(conditions)
-        file_sql += " ORDER BY rank, f.mtime DESC LIMIT ?"
+        # A constant rank forces a temporary sort on metadata-only queries.
+        order = "rank, " if expression else ""
+        file_sql += f" ORDER BY {order}f.mtime DESC, f.path LIMIT ?"
         parameters.append(limit)
 
         try:

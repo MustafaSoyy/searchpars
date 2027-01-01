@@ -54,3 +54,9 @@ Ali Koç
 1. `ollama list` çıktısında `qwen3.5:4b` modelini arayın.
 2. Kişisel bilgi içermeyen bir TXT dosyasına benzersiz bir ifade yazın ve uygulamada bu ifadeyi arayın.
 3. Web aramasını ayrı deneyin. Sorun bildirirken yerel dosya araması, model yanıtı veya web sonuçlarından hangisinin çalışmadığını belirtin.
+
+## Dosya arama performansı
+
+Anahtar sözcük içermeyen sorgularda dosyalar değişiklik tarihine göre sıralanır. Aynı tarihli sonuçlarda dosya yolu belirleyicidir. Son dosyalar ve uzantı filtresi için iki SQLite dizini kullanılır. Bu dizinler ek disk alanı ve yazma maliyeti getirir.
+
+`python benchmark_metadata.py` komutu geçici bir veritabanında 50.000 sentetik kayıt oluşturur. İlk 20 PDF sonucunun aynı kaldığını denetler. Yerel ölçümde 21 sorgunun ortanca süresi dizinsiz 5,85 ms, dizinli 0,112 ms oldu. Sonuçlar dosya taraması ve tam metin araması sürelerini kapsamaz.
